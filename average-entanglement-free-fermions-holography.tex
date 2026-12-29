@@ -1,0 +1,683 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,graphicx}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Average entanglement of free fermions and the holographic entropy inequalities},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{dfn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\av}[1]{\langle#1\rangle}
+\newcommand{\eps}{\varepsilon}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[Free fermions and holographic inequalities]{Average entanglement of free fermions and the holographic entropy inequalities}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81P42, 82B10; Secondary 11B30, 83C57, 05C21}
+\keywords{holographic entropy cone, monogamy of mutual information, free fermions, typical eigenstates, additive energy, Page curve}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+The holographic entropy cone is the set of entropy vectors obeying every inequality of holographic entanglement, and it is known only up to five regions. We show that in two settings free fermions, which are far from holographic, obey all of these inequalities on average. For a uniformly random fermionic Gaussian state this holds at every system size and for every division of the system into parties: the average entropy is a mixture of random perfect tensors. For eigenstates of a translation-invariant hopping Hamiltonian it holds when the regions together fill a small enough fraction of the $V$ sites: below an absolute constant for up to five parties of comparable sizes, and below a constant divided by $N+\ln V$ for any number $N$ of parties. The proofs give the graphs whose minimal cuts are the entropies, and rest on a criterion for any state: it lies in the cone if the tripartite informations pay for the higher ones of the wrong sign. A single eigenstate, in contrast, can violate monogamy of mutual information on three sites, and large interlaced regions violate it on average.
+\end{abstract}
+
+\date{26 December 2026}
+\maketitle
+\markboth{FREE FERMIONS AND HOLOGRAPHIC INEQUALITIES}{FREE FERMIONS AND HOLOGRAPHIC INEQUALITIES}
+
+\section{Introduction}\label{ntsec:1}
+In holography the entropy of a boundary region is the area of a minimal surface~\cite{RT06}. Such entropies obey inequalities that fail for general quantum states, the first being monogamy of mutual information~\cite{HHM13}: for disjoint regions $A,B,C$,
+\[
+-I_3(A:B:C)=S_{AB}+S_{AC}+S_{BC}-S_A-S_B-S_C-S_{ABC}\ge0 .
+\]
+The set of all entropy vectors obtained in this way is the \emph{holographic entropy cone}, which equals the set of vectors given by minimal cuts of weighted graphs~\cite{BNOSSW15}. It is known completely for up to five regions~\cite{HC19} and only partly beyond. Grimaldi and Headrick~\cite{GH26} asked how far outside holography these inequalities remain true, in particular whether they are properties of typical states of large systems. For random tensor networks and Haar random states they hold to leading order, because the entropy is again a minimal cut.
+
+Free fermions are far from holographic, and their typical eigenstates have no minimal-cut formula: the entropy of a region is a smooth curve strictly below the maximum~\cite{VHBR17,HVRB19,BHKRV22}. This makes them a sharp test. We prove the following (Figures~\ref{fig:regions} and~\ref{fig:map}):
+\begin{itemize}
+\item the average entropy of a random fermionic Gaussian state is a mixture of random perfect tensors, so it obeys every holographic entropy inequality for every division of the system, at every size; one such state does so too, with high probability, on subsystems of fixed fractions with less than half of the modes (Theorems~\ref{thm:gauss} and~\ref{thm:gaussone});
+\item for every number $N$ of regions, of any shapes and sizes, the average entropies lie inside the holographic cone once the total filling is below $c/(N+\ln V)$, although the facets of the cone are not known for $N\ge6$ (Theorem~\ref{thm:cone});
+\item to third order in the filling the average entropies are the minimal cuts of an explicit graph (Theorem~\ref{thm:graph}), and for up to five regions of comparable sizes the inequalities hold below an absolute filling (Theorem~\ref{thm:five});
+\item one eigenstate is different from the average: three single sites violate monogamy with positive probability (Proposition~\ref{prop:single});
+\item large interlaced regions can violate monogamy (Theorem~\ref{thm:fail});
+\item in the limit of large size, random regions obey all of them at every filling (Theorem~\ref{thm:random}).
+\end{itemize}
+What was known about these averages is the first terms in the filling for intervals~\cite{HVRB19} and the Gaussian-state curve for random sets~\cite{BHKRV22}. Neither says how the entropy depends on the shape of a region, which is what an inequality between several regions needs. The new ingredient is an exact identity for every region $A$ of $V$ sites: with $C_A$ the correlation matrix of $A$, $u_A=(2C_A-1)^2$, $\av{\cdot}$ the average over eigenstates and $E(A)$ the number of solutions of $x_1+x_3=x_2+x_4$ in $A$,
+\[
+\av{\tr u_A^2}=\frac{2\abs A^3+E(A)}{V^2}-\frac{2\abs A^4}{V^3}.
+\]
+It turns the third order into a counting problem whose terms can be drawn as graphs. The computation at third order is Theorem~\ref{thm:expand}. It shows that the entanglement of a typical eigenstate measures the additive energy of the region, the basic quantity of additive combinatorics~\cite{TV06}.
+
+The graphs used in Theorem~\ref{thm:graph} are stars of the kind that realise perfect tensors, introduced for the holographic cone in~\cite{BNOSSW15,HHJ24}. The sign rule they imply for any balanced valid inequality is~\cite[Proposition~3]{HHJ24}. To reach all inequalities we add a second family of stars, which turns negativity of higher informations into positivity of lower ones (Theorem~\ref{thm:criterion}); it also bounds the coefficients of every balanced holographic inequality by those of lower order (Corollary~\ref{cor:coeff}). For entropy vectors that depend only on the sizes of the regions the cone is known completely~\cite{CS22,CSWZ24,CLY24,FHC22}.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.98\linewidth]{fig/regions.pdf}
+\caption{The three kinds of regions. Left: small regions of any shape. Middle: three of the four sublattices of the square lattice. Right: regions chosen site by site at random.}\label{fig:regions}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.8\linewidth]{fig/map.pdf}
+\caption{What is proved, by total filling and by the geometry of the regions.}\label{fig:map}
+\end{figure}
+
+The idea in words. A small region of a typical eigenstate is almost maximally entangled, and on average the small deficit comes from correlations that run around closed loops of sites. A loop through one region or two is cancelled in the combinations that the balanced inequalities test. What survives are loops visiting at least three regions, and each of those counts with the sign that a multi-party perfect tensor would give. Perfect tensors are holographic, so the inequalities hold. The additive energy appears because one of the shortest loops closes only when $x_1+x_3=x_2+x_4$.
+
+\section{Setting}\label{ntsec:2}
+\phantomsection\label{nt:G}Let $G$ be a finite abelian group with $V$ elements, for instance the torus $(\Z/N)^d$, and let $c_x$, $x\in G$, be fermion operators. \phantomsection\label{nt:cx}A translation-invariant hopping Hamiltonian is $H=\sum_{x,y}t(x-y)c^\dagger_xc_y$. \phantomsection\label{nt:n}It is diagonal in the momentum modes $\eta_\chi=V^{-1/2}\sum_x\overline{\chi(x)}c_x$, $\chi$ a character of $G$, and its eigenstates can be taken to be the states $\abs n$ with occupations $n\in\{0,1\}^{\hat G}$ (if $H$ has degeneracies we average over this basis). \phantomsection\label{nt:C}The restriction of the correlation matrix to a set $A\subset G$ is
+\[
+C_A(x,y)=\frac1V\sum_{\chi}n_\chi\,\chi(x-y),\qquad x,y\in A,
+\]
+\phantomsection\label{nt:S}and the entanglement entropy of $A$ in the state $\abs n$ is $S_A=\tr h(C_A)$ with $h(c)=-c\ln c-(1-c)\ln(1-c)$~\cite{VLRK03,Pes03}. \phantomsection\label{nt:tr}Here $\tr$ is the trace of a matrix. \phantomsection\label{nt:av}We write $\av{\cdot}$ for the average over all $2^V$ eigenstates. \phantomsection\label{nt:E}The additive energy of $A$ is
+\[
+E(A)=\#\{(x_1,x_2,x_3,x_4)\in A^4:\ x_1+x_3=x_2+x_4\},
+\]
+and $e(A)=E(A)/\abs A^3$. One has $\abs A^{-1}\le e(A)\le1$, with equality on the right exactly for cosets of subgroups~\cite{TV06}; sets with no repeated differences have $e(A)\approx2/\abs A$ (Figure~\ref{fig:energy}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.98\linewidth]{fig/energy.pdf}
+\caption{Additive energy. Left: a solution of $x_1+x_3=x_2+x_4$ in the set. Right: $e(A)$ for several kinds of set with about thirty elements: a coset, an interval, a two-dimensional progression, a random set and a Sidon set.}\label{fig:energy}
+\end{figure}
+
+The notation used throughout is listed at the end of the paper.
+
+\section{The average entropy}\label{ntsec:3}
+This section computes the average over eigenstates to third order in the filling; the third order is where the shape of a region first appears.
+
+\begin{thm}\label{thm:expand}
+\phantomsection\label{nt:u}Put $u_A=(2C_A-1)^2$ and $f=\abs A/V$. Then
+\begin{equation}\label{eq:moments}
+\av{\tr u_A}=\frac{\abs A^2}{V},\qquad \av{\tr u_A^2}=\frac{2\abs A^3+E(A)}{V^2}-\frac{2\abs A^4}{V^3},
+\end{equation}
+\phantomsection\label{nt:UA}and with $U_A=\abs A\ln2-\frac12\av{\tr u_A}-\frac1{12}\av{\tr u_A^2}$ and $\kappa=\ln2-\frac7{12}=0.1098\dots$,
+\begin{equation}\label{eq:twosided}
+U_A-\kappa V(15f^4+30f^5+16f^6)\le\av{S_A}\le U_A .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:three}
+\av{S_A}=\abs A\ln2-\frac{\abs A^2}{2V}-\frac{2\abs A^3+E(A)}{12V^2}+O(Vf^4),
+\end{equation}
+with an absolute constant in the error term.
+\end{thm}
+
+\begin{proof}
+\phantomsection\label{nt:cum}Write $\varepsilon_\chi=2n_\chi-1$, independent random signs. Then $(2C_A-1)(x,y)=V^{-1}\sum_\chi\varepsilon_\chi\chi(x-y)$ and
+\[
+\av{\tr(2C_A-1)^m}=V^{-m}\sum_{x\in A^m}\sum_{\chi_1,\dots,\chi_m}\E[\varepsilon_{\chi_1}\cdots\varepsilon_{\chi_m}]\prod_{i=1}^m\chi_i(x_i-x_{i+1}),
+\]
+indices mod $m$. \phantomsection\label{nt:pi}Expand the expectation into cumulants. A block of a set partition $\pi$ of $\{1,\dots,m\}$ forces its characters to be equal, and the sum over the common character is $V$ or $0$. Hence
+\begin{equation}\label{eq:cumulant}
+\av{\tr(2C_A-1)^m}=\sum_\pi\Big(\prod_{B\in\pi}\kappa_{\abs B}\Big)V^{\abs\pi-m}N_\pi(A),
+\end{equation}
+where $\kappa_2=1$, $\kappa_4=-2$, $\kappa_6=16$ are the cumulants of a random sign (the odd ones vanish) and $N_\pi(A)$ counts $x\in A^m$ with $\sum_{i\in B}(x_i-x_{i+1})=0$ for every block $B$. For $m=2$ the only condition is $x_1=x_2$ or nothing: $N=\abs A^2$. For $m=4$ (Figure~\ref{fig:partitions}) the pairings $\{12\}\{34\}$ and $\{14\}\{23\}$ each force one coincidence, $N=\abs A^3$; the pairing $\{13\}\{24\}$ gives $x_1+x_3=x_2+x_4$, $N=E(A)$; the single block gives no condition, $N=\abs A^4$. This is~\eqref{eq:moments}.
+
+\phantomsection\label{nt:Hu}For~\eqref{eq:twosided} (Figure~\ref{fig:binary}) note that $h(c)=H\big((2c-1)^2\big)$ with $H(u)=\ln2-\sum_{m\ge1}u^m/(2m(2m-1))$ on $[0,1]$. Since $\sum_{m\ge1}1/(2m(2m-1))=\ln2$,
+\[
+\ln2-\frac u2-\frac{u^2}{12}-\kappa u^3\le H(u)\le\ln2-\frac u2-\frac{u^2}{12}.
+\]
+It remains to bound $\av{\tr u_A^3}$ by~\eqref{eq:cumulant} with $m=6$. The conditions $\sum_{i\in B}(x_i-x_{i+1})=0$ say that $x$ is a flow on the graph whose vertices are the blocks, with one edge for each $i$. This graph is connected, so a flow is determined by its values off a spanning tree; hence $N_\pi(A)\le\abs A^{m-\abs\pi+1}$ and the term is at most $\abs{\prod\kappa}\,Vf^{m-\abs\pi+1}$. There are $15$ pairings, $15$ partitions into a block of four and a block of two, and one block of six.
+\end{proof}
+
+For an interval, $e=2/3$ and~\eqref{eq:three} gives $f/2+2f^2/9$ for the deficit per site in nats, the terms computed in~\cite{HVRB19}. For a set chosen at random $e$ is of order $f$, which gives the value $f/2+f^2/6$ of a random Gaussian state~\cite{BHKRV22}. For a box in $\Z^d$, $e=(2/3)^d$ (Figure~\ref{fig:boxes}). Figure~\ref{fig:scatter} compares~\eqref{eq:three} with exact enumeration, and Figure~\ref{fig:curves} does the same over the whole range of fillings.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\linewidth]{fig/partitions.pdf}
+\caption{The four partitions behind $\av{\tr u_A^2}$ and the equations they impose.}\label{fig:partitions}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\linewidth]{fig/binary.pdf}
+\caption{The function $H(u)$ and the two polynomials that bound it.}\label{fig:binary}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/boxes.pdf}
+\caption{A square and a strip with the same number of sites on a $24\times24$ torus. The strip has more additive quadruples and less entropy. Dashed: the third-order term of the difference per site; at filling $1/4$ the sampled difference is about three times larger, and at small filling it is below the sampling noise.}\label{fig:boxes}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.8\linewidth]{fig/scatter.pdf}
+\caption{Average entropy of three sets of four sites in $\Z/V$ against their additive energy, relative to the Sidon set and multiplied by $V^2$. At $V=16$ the higher orders make the dependence about four times steeper than the slope of~\eqref{eq:three}; the ratio is $1.37$ at $V=64$ and $1.08$ at $V=256$.}\label{fig:scatter}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/curves.pdf}
+\caption{Entropy per site against the filling for an interval, a sublattice and a random set, with the third-order formula dashed. Sets with more additive structure carry less entanglement.}\label{fig:curves}
+\end{figure}
+
+
+
+\begin{cor}\label{cor:extremal}
+For fixed $\abs A$ and small $f$, the third-order term is smallest in entropy for cosets of subgroups and largest for sets with small additive energy. If $\av{S_A}$ lies below $\abs A\ln2-\abs A^2/2V-\abs A^3/6V^2$ by at least $\delta\abs A^3/12V^2$, then $e(A)\ge\delta-Cf$.
+\end{cor}
+
+In the second case the theorem of Balog, Szemer\'edi and Gowers~\cite{TV06} gives a large subset of $A$ with small sumset: a region whose typical entanglement is unusually low contains a large piece of an approximate subgroup.
+
+\begin{rem}\label{rem:typical}
+The entropy of one eigenstate is close to its average. Changing one $n_\chi$ changes $C_A$ by a rank-one matrix and hence $S_A$ by at most $2\ln2$, so by McDiarmid's inequality~\cite{McD89} $\abs{S_A-\av{S_A}}\le t$ except with probability $2\exp(-t^2/(2V\ln^22))$. At fixed $f$ and large $V$ the deviation is $o(V)$ (Figure~\ref{fig:concentration}). So a statement whose margin is of order $V$ holds for almost every eigenstate. For small regions the margins are far smaller, and there the average cannot be dropped.
+\end{rem}
+
+\begin{prop}\label{prop:single}
+Let $G=\Z/V$, \phantomsection\label{nt:g01}take the single sites $0,1,3$, and draw one eigenstate uniformly. Put $g_{xy}=V^{1/2}(2C-1)_{xy}$. Then $V^2(-I_3)$ converges in distribution, as $V\to\infty$, to
+\[
+Z=\tfrac13\big(\abs{g_{01}g_{03}}^2+\abs{g_{10}g_{13}}^2+\abs{g_{30}g_{31}}^2\big)+2\,d\,\mathrm{Re}\,(g_{01}g_{13}g_{30}),
+\]
+where $g_{01},g_{13},g_{30}$ are independent standard complex Gaussians, $g_{yx}=\overline{g_{xy}}$, and $d$ is an independent standard real Gaussian. In particular $\liminf P(-I_3<0)\ge P(Z<0)>0$.
+\end{prop}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Mm}Here we write $M=2C-1$, so that $M_{xy}=V^{-1}\sum_\chi\sigma_\chi\chi(x-y)$ with independent signs $\sigma_\chi$. The three diagonal entries are equal, to $d\,V^{-1/2}$ say. The vector $V^{1/2}(M_{00},M_{01},M_{13},M_{30})$ is a normalised sum of $V$ independent bounded vectors, and for $V>6$ its entries are uncorrelated, also with one another's conjugates, and of unit variance, because the differences $\pm1,\pm2,\pm3$ are distinct and non-zero. The central limit theorem gives the limit of the entries. Now $S_A=\abs A\ln2-\sum_{m\ge1}\tr M_A^{2m}/(2m(2m-1))$. In $-I_3$ only the closed walks which visit all three sites survive. There are none with $m=1$, the terms with $m\ge3$ are $O(V^{-3})$ in probability, and the walks with $m=2$ give
+\[
+-I_3=\tfrac1{12}\Big(4\sum_{v}\abs{M_{vu}M_{vw}}^2+24\,M_{00}\,\mathrm{Re}\,(M_{01}M_{13}M_{30})\Big)+O(V^{-3}),
+\]
+where $v$ runs over the three sites and $u,w$ are the other two. Finally $Z<0$ on an open set, for instance near $\abs{g_{xy}}=1$, $g_{01}g_{13}g_{30}=-1$, $d=1$.
+\end{proof}
+
+The mean of $Z$ is $1$, in agreement with the average. For $V=64$, $256$ and $1024$ sampling gives $-I_3<0$ in $16.5$, $16.5$ and $16.7$ per cent of the eigenstates, and $P(Z<0)$ is about $16.7$ per cent.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/concentration.pdf}
+\caption{Spread of the entropy over eigenstates: the distribution of $-I_3$ divided by $V$ at growing sizes.}\label{fig:concentration}
+\end{figure}
+
+\section{The inequalities}\label{ntsec:4}
+\phantomsection\label{nt:A}Let $A_1,\dots,A_N$ be disjoint sets, $a_i=\abs{A_i}$, and for $X\subset\{1,\dots,N\}$ let $A_X=\bigcup_{i\in X}A_i$ and $F=\abs{A_{\{1..N\}}}/V$. Let
+\phantomsection\label{nt:HX}\begin{equation}\label{eq:H}
+H_X=\abs{A_X}\ln2-\frac{\abs{A_X}^2}{2V}-\frac{2\abs{A_X}^3+E(A_X)}{12V^2}
+\end{equation}
+be the third-order entropy vector.
+
+\begin{thm}\label{thm:graph}
+If $F\le\frac13$, then $H$ lies in the holographic entropy cone: there is a weighted graph whose minimal cuts are exactly $H_X$. So $H$ satisfies every holographic entropy inequality, for every number of regions.
+\end{thm}
+
+\begin{proof}
+\phantomsection\label{nt:tq}For $T\subset\{1..N\}$ let $t_T$ and $q_T$ be the numbers of triples and of solutions of $x_1+x_3=x_2+x_4$ with entries in $A_{\{1..N\}}$ which meet exactly the regions $A_i$, $i\in T$. Then $\abs{A_X}^3=\sum_{T\subset X}t_T$, $E(A_X)=\sum_{T\subset X}q_T$ and $\abs{A_X}^2=\sum_{i\in X}a_i^2+\sum_{\{i,j\}\subset X}2a_ia_j$. Hence
+\[
+H_X=\sum_{i\in X}\lambda_i-\sum_{T\subset X,\ 2\le\abs T\le4}w_T,
+\]
+\phantomsection\label{nt:w}with $w_T=(2t_T+q_T)/12V^2$, plus $a_ia_j/V$ if $T=\{i,j\}$, and $\lambda_i=a_i\ln2-a_i^2/2V-(2a_i^3+E(A_i))/12V^2$. All $w_T$ are non-negative.
+
+For each $T$ take a star: a central vertex joined to every $i\in T$ by an edge of weight $w_T$ and to the purifier by an edge of weight $(\abs T-1)w_T$ (Figure~\ref{fig:star}). Its minimal cut for $X$ is
+\[
+w_T\min\big(\abs{X\cap T},\,2\abs T-1-\abs{X\cap T}\big)=w_T\big(\abs{X\cap T}-1_{T\subset X}\big).
+\]
+Add an edge from $i$ to the purifier of weight $\lambda_i-\sum_{T\ni i}w_T$. The minimal cuts of the union are the sums, and they equal $H_X$. A computation of the cuts by enumeration agrees (Figure~\ref{fig:graphcheck}). It remains to see that the last weights are non-negative. A tuple counted in some $w_T$ with $i\in T$ has an entry in $A_i$. Hence $\sum_{T\ni i}w_T\le a_iF+(6+4)a_iF^2/12$, while $\lambda_i\ge a_i(\ln2-F/2-F^2/4)$. The difference is non-negative for $F\le\frac13$.
+\end{proof}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\linewidth]{fig/star.pdf}
+\caption{Left: the star that produces the term $-w_T1_{T\subset X}$, for $\abs T=3$. Right: the graph for three regions.}\label{fig:star}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.55\linewidth]{fig/graphcheck.pdf}
+\caption{Minimal cuts of the graph of Theorem~\ref{thm:graph}, computed by enumeration, against $H_X$, for random sets on several groups.}\label{fig:graphcheck}
+\end{figure}
+
+\newpage
+For three regions, $-I_3$ evaluated on $H$ is
+\begin{equation}\label{eq:I3}
+\frac{12\,a\,b\,c+q_{ABC}}{12V^2}\ \ge0,
+\end{equation}
+where $q_{ABC}$ counts the additive quadruples that meet all three sets. Monogamy is strengthened by additive structure across the three regions (Figure~\ref{fig:mmi}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/mmi.pdf}
+\caption{Exact $-I_3$ for random triples of single sites on several groups against the prediction~\eqref{eq:I3}. The two differ by at most $15\%$ at these sizes; Figure~\ref{fig:renyi} follows the ratio to larger sizes.}\label{fig:mmi}
+\end{figure}
+
+\begin{thm}\label{thm:five}
+\phantomsection\label{nt:beta}Let $N\le5$, $a_i\ge\beta FV$ for all $i$, and $F<\beta^3/150$. Then the average entropies $X\mapsto\av{S_{A_X}}$ satisfy all facet inequalities of the $N$-region holographic cone, $372$ of them for $N=5$, and strictly.
+\end{thm}
+
+\begin{proof}
+For $N\le4$ the facets are instances of subadditivity, of the Araki--Lieb inequality and of $-I_3(X:Y:Z)\ge0$, where one may take $X,Y,Z$ to be disjoint non-empty unions of the $A_i$~\cite{BNOSSW15}; for the last, a set $T$ with one region in each of $X,Y,Z$ has $d_T=-1$, and the argument below applies. Let $N=5$. The facets are listed in~\cite{HC19}: eight families, with $15,20,45,72,10,60,60,90$ members under permutations of the five regions and the purifier. The $15$ members of the first family are subadditivity and the Araki--Lieb inequality, for which the leading terms of $H$ give a margin of at least $\beta^2F^2V$. The other $357$ are balanced and superbalanced. \phantomsection\label{nt:dT}For such an inequality $\sum_Xc_XS_X\ge0$, evaluating on $H$ gives $-\sum_Tw_Td_T$ with $d_T=\sum_{X\supset T}c_X$, and only $\abs T\ge3$ contributes. By~\cite[Proposition~3]{HHJ24} (which is the validity of the inequality on the star of Theorem~\ref{thm:graph}) $d_T\le0$. A direct check of the $357$ members shows that each has a set $T$ of three regions with $d_T<0$ (Figure~\ref{fig:dT}). So the value on $H$ is at least $w_T\ge\beta^3F^3V$. By Theorem~\ref{thm:expand}, $\abs{\av{S_{A_X}}-H_X}\le4VF^4$, and $\sum\abs{c_X}\le34$ for all members. Since $4\cdot34<150$, the sum stays positive. Figure~\ref{fig:facets} shows that in examples the facets hold far beyond this range.
+\end{proof}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/dT.pdf}
+\caption{The coefficients $d_T$ for $\abs T=3$ and $4$: for each of the seven balanced families, the least value and the mean over its members. None is positive.}\label{fig:dT}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/facets.pdf}
+\caption{The $357$ balanced facets on the exact average entropies of five single sites, in $(\Z/2)^4$ and in $\Z/18$, divided by their values on $H$ and sorted. All are positive, although these fillings are far outside the range of Theorem~\ref{thm:five}.}\label{fig:facets}
+\end{figure}
+
+\subsection*{Regions of arbitrary sizes}
+Theorem~\ref{thm:five} loses control when one region is much smaller than the others, because its remainder knows only the total filling. A parity property of closed walks repairs this.
+
+\begin{lem}\label{lem:flows}
+Let $\pi$ be a partition of $\{1,\dots,m\}$, put $r=m-\abs\pi+1$, and let $A,B,C$ be disjoint subsets of a set $U\subset G$. For any three positions $i,j,k$ the number of $x\in U^m$ with $\sum_{l\in P}(x_l-x_{l+1})=0$ for all blocks $P\in\pi$ and with $x_i\in A$, $x_j\in B$, $x_k\in C$ is at most $\abs A\,\abs B\,\abs C\,\abs U^{r-3}$. For two positions it is at most $\abs A\,\abs B\,\abs U^{r-2}$.
+\end{lem}
+
+\begin{proof}
+\phantomsection\label{nt:Gamma}Let $\Gamma$ be the graph with vertex set $\pi$ and, for each $l$, an edge $e_l$ joining the blocks of $l$ and $l-1$. The equations say that $x$ is a flow on $\Gamma$, with $x_l$ on $e_l$. The edges $e_1,\dots,e_m$, in this order, form a closed walk, so every cut of $\Gamma$ has an even number of edges. Suppose there is a solution as in the statement. If $e_i,e_j$ formed a cut, the walk would cross it once in each direction, and conservation across it would read $x_i=x_j$, which is impossible as $A$ and $B$ are disjoint. So no two of $e_i,e_j,e_k$ form a cut, and since cuts are even, removing all three leaves $\Gamma$ connected. Take a spanning tree that avoids them. A flow is determined by its values on the $r$ edges outside the tree, three of which are $e_i,e_j,e_k$. The case of two edges is the same.
+\end{proof}
+
+\begin{thm}\label{thm:anysize}
+\phantomsection\label{nt:psi}There are absolute constants $c,K>0$ with the following property. Let $A_1,\dots,A_N$ be disjoint non-empty sets of any shapes and sizes, $N$ arbitrary, let $p$ be the product of the three smallest sizes (completed by factors $1$ if $N<3$), let $L\ge0$, and suppose that $F\,(\ln(V^3/p)+L)\le c$; for $L=0$ this holds in particular when $F\le c/(3\ln V)$. Then for every $X\subset\{1,\dots,N\}$
+\begin{equation}\label{eq:expansion}
+\av{S_{A_X}}=\abs{A_X}\ln2-\sum_{T\subset X}\psi_T-\rho_X,\qquad0\le\rho_X\le e^{-L}\,\frac{Fp}{V^2},
+\end{equation}
+\phantomsection\label{nt:eta}where $\psi_T$ depends only on the regions in $T$, and for $\abs T\ge3$
+\begin{equation}\label{eq:psi}
+\psi_T=w_T+\eta_T,\qquad w_T\ge0,\qquad\abs{\eta_T}\le KF\,\frac{abc_0}{V^2}
+\end{equation}
+for any three regions of $T$, of sizes $a,b,c_0$. Here $w_T=(2t_T+q_T)/12V^2$ as in the proof of Theorem~\ref{thm:graph}. In particular any three disjoint sets $A,B,C$ with sizes $a,b,c_0$, filling $F=\abs{ABC}/V$ and $F\ln(V^3/abc_0)\le c$ satisfy
+\begin{equation}\label{eq:anyI3}
+\Big|\av{-I_3(A:B:C)}-\frac{12\,abc_0+q_{ABC}}{12V^2}\Big|\le K\,F\,\frac{abc_0}{V^2}.
+\end{equation}
+\end{thm}
+
+In particular monogamy of mutual information holds for the averages of any three such regions (Figure~\ref{fig:sizes}). If every region has at least $\beta FV$ sites, the condition reads $F\ln(1/\beta F)\le c/3$: compared with Theorem~\ref{thm:five}, the dependence on the ratio of the sizes is logarithmic instead of cubic, at the price of an unspecified constant.
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:U}Let $U=\bigcup A_i$. \phantomsection\label{nt:phi}For $x\in U^{2m}$ let $w(x)=\av{\prod_{l}(2C-1)(x_l,x_{l+1})}$, and for $T\subset\{1..N\}$ let $\phi^{(m)}_T$ be the sum of $w(x)$ over the $x$ which meet exactly the $A_i$, $i\in T$. Then $\av{\tr u_{A_X}^m}=\sum_{T\subset X}\phi^{(m)}_T$, and as in~\eqref{eq:cumulant}
+\[
+w(x)=\sum_\pi\kappa_\pi\,V^{\abs\pi-2m}\,1[x\text{ solves the equations of }\pi],\qquad\kappa_\pi=\prod_{P\in\pi}\kappa_{\abs P},
+\]
+over the partitions into blocks of even size. Let $\abs T\ge3$ and let $a,b,c_0$ be the sizes of three of its regions. Lemma~\ref{lem:flows}, summed over the positions, gives
+\[
+\abs{\phi^{(m)}_T}\le(2m)^3\,\frac{abc_0}{V^2}\sum_\pi\abs{\kappa_\pi}F^{d-2},\qquad d=2m-\abs\pi\ge m .
+\]
+Now $\abs{\kappa_{2k}}\le(2k-1)!$, since the coefficients of $\tanh$ are up to sign those of $\tan$, which are at most $1$. So the sum of $\abs{\kappa_\pi}$ over the $\pi$ with a given $d$ is at most the number of permutations of $2m$ letters with $2m-d$ cycles, which is at most $(2m^2)^d/d!\le(2em)^d$. Hence, if $2emF\le\frac12$,
+\begin{equation}\label{eq:phibound}
+\abs{\phi^{(m)}_T}\le2\,(2m)^3\,(2em)^m\,F^{m-2}\,\frac{abc_0}{V^2}.
+\end{equation}
+
+\phantomsection\label{nt:cut}The expansion in $m$ does not converge absolutely, so we cut it. For $\abs y\le1$ one has $h\big(\frac{1+y}2\big)=\ln2-\sum_{m\le M}y^{2m}/(2m(2m-1))-R(y)$ with $0\le R(y)\le y^{2M+2}$. Take $M=\lceil\ln(V^3/p)+L\rceil+1$, where $p$ is as in the statement ($p=abc_0$ in the case of three sets), $n=M+1$, and $c$ so small that $16eMF\le1$. Since a flow count is at most $\abs{A_X}^{2n-\abs\pi+1}$,
+\[
+\av{\tr R(2C_{A_X}-1)}\le\av{\tr u_{A_X}^{n}}\le\abs U\sum_{d\ge n}(2enF)^d\le2\abs U e^{-n}\le e^{-L}\,\frac{Fp}{V^2}.
+\]
+Therefore
+\begin{gather*}
+\av{S_{A_X}}=\abs{A_X}\ln2-\sum_{T\subset X}\psi_T-\rho_X,\\
+\psi_T=\sum_{m\le M}\frac{\phi_T^{(m)}}{2m(2m-1)},\qquad0\le\rho_X\le e^{-L}\,\frac{Fp}{V^2}.
+\end{gather*}
+The $\psi_T$ depend on $L$ through $M$.
+
+For $\abs T\ge3$ there is no term $m=1$. The term $m=2$ is $w_T-f_T/6V^3$, where $f_T$, the number of quadruples meeting exactly $T$, is at most $24\,abc_0\abs U$. The terms $m\ge3$ are bounded by~\eqref{eq:phibound} and add up to at most a constant times $F\,abc_0/V^2$. This gives~\eqref{eq:psi}. For three regions $-I_3=\psi_{ABC}+\sum_{X\subset\{A,B,C\}}(-1)^{3-\abs X}\rho_X$, where $p=abc_0$, and $w_{ABC}=(12abc_0+q_{ABC})/12V^2$; this is~\eqref{eq:anyI3}.
+\end{proof}
+
+\subsection*{A criterion with its graph, and every holographic inequality}
+\phantomsection\label{nt:J}For disjoint regions $A_1,\dots,A_N$ of any state write $S_i$ for the entropy of $A_i$, $I_T$ for the multipartite information of the regions in $T$, and put $J_T=(-1)^{\abs T}I_T$, so that $J_{ij}$ is the mutual information, $J_{ijk}=-I_3$, and
+\begin{equation}\label{eq:J}
+S_{A_X}=\sum_{i\in X}S_i-\sum_{T\subset X,\ \abs T\ge2}J_T .
+\end{equation}
+\phantomsection\label{nt:Lam}For a set $K$ of $n$ regions and $w\ge1$ let $\Lambda(K,w)$ be the star with an edge of weight $1$ to each region of $K$ and an edge of weight $w$ to the purifier. Its entropies are $\min(k,w+n-k)$ with $k=\abs{X\cap K}$.
+
+\begin{lem}\label{lem:stars}
+Each region of $K$ has entropy $1$ in the following two graphs, and the others $0$. In $\Lambda(K,n-1)$, $n\ge2$, we have $J_K=1$ and all other $J_T$ with $\abs T\ge2$ vanish. In $\Lambda(K,n-3)$, $n\ge4$, we have $J_T=1$ for the $n$ sets $T\subset K$ with $n-1$ elements, $J_K=-(n-3)$, and all other $J_T$ with $\abs T\ge2$ vanish.
+\end{lem}
+
+\begin{proof}
+In the first graph $S_{A_X}=k-[K\subset X]$. In the second $S_{A_X}=k-[k=n-1]-3\,[k=n]$, and $\sum_{i\in K}[K\setminus i\subset X]=[k=n-1]+n\,[k=n]$, so $S_{A_X}=k-\sum_i[K\setminus i\subset X]+(n-3)[K\subset X]$. Compare with~\eqref{eq:J}.
+\end{proof}
+
+The stars $\Lambda(K,n-1)$ are those of~\cite[Proposition~3]{HHJ24}. The stars $\Lambda(K,n-3)$ trade a negative $J$ on $n$ regions for positive ones on $n-1$, and this can be repeated down to three regions.
+
+\begin{thm}\label{thm:criterion}
+\phantomsection\label{nt:Jm}Let $S$ be the entropy vector of $N$ regions in any state, and write $J^-=\max(0,-J)$. Suppose that $J_{ij}\ge0$ for all pairs, that for every set $R$ of three regions
+\begin{equation}\label{eq:pay}
+J_R\ge\sum_{U\supsetneq R}J_U^- ,
+\end{equation}
+and that $S_i\ge\sum_{U\ni i,\,\abs U\ge2}\abs U^2\abs{J_U}$ for every region. Then $S$ is the minimal-cut vector of an explicit union of stars, in the interior of the holographic entropy cone if all these inequalities are strict. Moreover, \eqref{eq:pay} alone already puts the entropy vector of any quantum state in the cone.
+\end{thm}
+
+So a state is holographic if its tripartite informations are negative enough to pay for the higher informations of the wrong sign above them.
+
+\begin{proof}
+\phantomsection\label{nt:ab}Define numbers $\beta_T$ for $\abs T\ge4$, starting with the largest sets, by $(\abs T-3)\,\beta_T=\max\big(0,\sum_{j\notin T}\beta_{T\cup j}-J_T\big)$, put $\beta_T=0$ for $\abs T\le3$, and let
+\[
+\alpha_T=J_T+(\abs T-3)\,\beta_T-\sum_{j\notin T}\beta_{T\cup j}\quad(\abs T\ge2),\qquad e_i=S_i-\sum_{T\ni i}(\alpha_T+\beta_T).
+\]
+Then $\alpha_T\ge0$ for $\abs T\ge4$ by the choice of $\beta_T$. We claim that $S$ is the entropy vector of the union of the graphs $\Lambda(T,\abs T-1)$ with weight $\alpha_T$, the graphs $\Lambda(T,\abs T-3)$ with weight $\beta_T$, and an edge of weight $e_i$ from $A_i$ to the purifier. Indeed, by Lemma~\ref{lem:stars} the value of $J_T$ on the union is $\alpha_T-(\abs T-3)\beta_T+\sum_j\beta_{T\cup j}=J_T$, the entropy of $A_i$ is $S_i$, and~\eqref{eq:J} determines the rest.
+
+It remains to see that all weights are non-negative. Write $n=\abs T$ and $m=\abs U$. By induction from the largest sets,
+\[
+\beta_T\le\sum_{U\supset T}\frac{(m-n)!\,(n-4)!}{(m-3)!}\,J_U^- ,
+\]
+since $\beta_T\le\big(J_T^-+\sum_j\beta_{T\cup j}\big)/(n-3)$ and each $U\supsetneq T$ arises from $m-n$ sets $T\cup j$. For three regions $R$ the factor in this bound at $n=4$ is $1/(m-3)$, and $U$ contains $m-3$ sets $R\cup j$, so $\sum_j\beta_{R\cup j}\le\sum_{U\supsetneq R}J_U^-$, and $\alpha_R\ge0$ by~\eqref{eq:pay}. Pairs have $\alpha_{ij}=J_{ij}$. Finally $\alpha_T+\beta_T\le\max(J_T,0)+\beta_T$, and a given $U\ni i$ contains $\binom{m-1}{n-1}$ sets $T\ni i$ of size $n$, so
+\[
+\sum_{T\ni i}\beta_T\le\sum_{U\ni i}J_U^-\sum_{n\ge4}\frac{(m-1)(m-2)}{(n-1)(n-2)(n-3)}\le\sum_{U\ni i}\frac{(m-1)(m-2)}4J_U^- .
+\]
+Hence $e_i\ge0$. Strict inequalities form an open set.
+
+For the last assertion we use that every facet of the cone is an instance of subadditivity or is superbalanced~\cite{HHR20}. The former hold in every quantum state. A superbalanced inequality involves only the $J_T$ with $\abs T\ge3$, and these take the same values on $S$ as on the union of the stars above with $\abs T\ge3$, whose weights are non-negative by~\eqref{eq:pay} alone.
+\end{proof}
+
+The same two stars say something about the inequalities themselves. Recall that a balanced inequality reads $-\sum_Td_TJ_T\ge0$ with $d_T=\sum_{X\supset T}c_X$, and that a valid balanced one has $d_T\le0$ for $\abs T\ge3$~\cite[Proposition~3]{HHJ24}.
+
+\begin{cor}\label{cor:coeff}
+Every balanced holographic entropy inequality satisfies, for every set $K$ of at least four regions,
+\[
+(\abs K-3)\,\abs{d_K}\le\sum_{i\in K}\abs{d_{K\setminus i}} .
+\]
+In particular, if $d_K\ne0$ then $d_T\ne0$ for some three regions $T\subset K$.
+\end{cor}
+
+\begin{proof}
+Balance removes the terms with $\abs T=1$. Evaluate the inequality on $\Lambda(K,\abs K-3)$: by Lemma~\ref{lem:stars} this gives $(\abs K-3)\,d_K-\sum_{i\in K}d_{K\setminus i}\ge0$.
+\end{proof}
+
+\begin{thm}\label{thm:cone}
+There is an absolute constant $c>0$ with the following property. Let $A_1,\dots,A_N$ be disjoint non-empty sets of any shapes and sizes, with $p$ and $F$ as in Theorem~\ref{thm:anysize}. If $F\,(\ln(V^3/p)+N)\le c$, then the average entropies $X\mapsto\av{S_{A_X}}$ lie in the interior of the $N$-region holographic entropy cone, and a union of stars realises them.
+\end{thm}
+
+The number of regions enters only additively. For single sites, for instance, the condition holds for any $N\le c'\sqrt V$ of them, with an absolute constant $c'$: all $2^N$ entropies of such a set of sites are the minimal cuts of one graph.
+
+\begin{proof}
+Apply Theorem~\ref{thm:criterion} with strict inequalities, and Theorem~\ref{thm:anysize} with $L=2N$. The mutual information of two disjoint non-empty sets of sites is positive unless the correlations between them vanish, and the average of $\abs{C_{xy}}^2$, $x\ne y$, over the eigenstates is $1/4V$; so $J_{ij}>0$. \phantomsection\label{nt:tau}By~\eqref{eq:expansion}, $J_U=\psi_U+\tau_U$ for $\abs U\ge2$ with $\tau_U=\sum_{X\subset U}(-1)^{\abs{U-X}}\rho_X$, so that $\abs{\tau_U}\le2^{\abs U}e^{-2N}Fp/V^2$.
+
+Let $R$ have three regions, of sizes $a,b,c_0$. The point is that the sets of regions above $R$ cost nothing: a walk meets exactly the regions of one set $U$, so the sum over all $U\supset R$ of $\abs{\phi^{(m)}_U}$ is bounded by the count of all walks which meet the three regions of $R$, that is by the same expression as a single term. Hence $\sum_{U\supset R}\abs{\eta_U}\le KF\,abc_0/V^2$, with $K$ adjusted. Also $\sum_{U\supset R}\abs{\tau_U}\le8\cdot3^{N-3}e^{-2N}Fp/V^2\le F\,abc_0/V^2$. Since $w_U\ge0$ and $w_R\ge abc_0/V^2$, we get $J_R-\sum_{U\supsetneq R}J_U^-\ge w_R-\sum_{U\supset R}(\abs{\eta_U}+\abs{\tau_U})\ge(1-(K+1)F)\,abc_0/V^2>0$, which is~\eqref{eq:pay}.
+
+For the single regions the same remark applies with two positions. A walk of $2m$ letters meets at most $2m$ regions, and by Lemma~\ref{lem:flows} the walks which meet $A_i$ and some other region contribute at most $C_mF\abs{A_i}$, where $\sum_mm^2C_m$ converges to an absolute constant for small $c$. Hence $\sum_{U\ni i,\,\abs U\ge2}\abs U^2\abs{\psi_U}\le CF\abs{A_i}$. The rest is $\sum_{U\ni i}\abs U^2\abs{\tau_U}\le2N^2\,3^{N-1}e^{-2N}Fp/V^2\le C'F\abs{A_i}$, because $p\le\abs{A_i}V^2$. Both are small compared with $\av{S_{A_i}}\ge\abs{A_i}/2$.
+\end{proof}
+
+Corollary~\ref{cor:coeff} can be seen in the cyclic inequality of~\cite{BNOSSW15} on $n=2k+1$ regions placed around a circle. There $d_T=-1$ exactly when the set $T$ surrounds the centre, and $d_T=0$ otherwise; and by Carath\'eodory's theorem a set that surrounds the centre contains a triangle that does (Figure~\ref{fig:surround}). So the difference of the two sides counts, up to the remainders, the correlations among sets of regions that surround the ring. We also tested Corollary~\ref{cor:coeff} by computer on the $88{,}160$ superbalanced inequalities for six regions listed as facet representatives in~\cite{HECdata}, for all seven choices of purifier. There is no violation, and no equality with $d_K\ne0$. For six single sites on $16$ or $18$ sites the exact average entropies also satisfy every relabelling of every listed inequality, although such fillings are far outside Theorem~\ref{thm:cone}. The graph of Theorem~\ref{thm:criterion} can also be built directly from the exact averages. On $16$ sites all its weights are non-negative for one random choice each of four, five and six sites, and not for our choices of seven and eight.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/surround.pdf}
+\caption{Seven regions on a circle. Left: a set $T$ that surrounds the centre has $d_T=-1$, and it contains a triangle that surrounds the centre. Right: a set inside a half circle has $d_T=0$.}\label{fig:surround}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/sizes.pdf}
+\caption{Very unbalanced regions on a ring of $V=64$ to $512$ sites: one site, two sites and a third region of $8$ to $16$ sites (an interval, a subgroup, a random set). The ratio of $\av{-I_3}$ to the leading term of~\eqref{eq:anyI3} approaches $1$ in proportion to the filling.}\label{fig:sizes}
+\end{figure}
+
+\section{Random Gaussian states}\label{ntsec:5}
+A uniformly random pure fermionic Gaussian state of $V$ modes is obtained from the vacuum by a Haar random Bogoliubov transformation. For a set $A$ of $v\le V/2$ modes Bianchi, Hackl and Kieburg~\cite{BHK21} \phantomsection\label{nt:s}found the exact average $\av{S_A}_{\rm G}=s(v)$,
+\[
+s(v)=\Big(V-\tfrac12\Big)\Psi(2V)+\Big(\tfrac14-v\Big)\Psi(V)+\Big(\tfrac12+v-V\Big)\Psi(2V-2v)-\tfrac14\Psi(V-v)-v,
+\]
+where $\Psi$ is the digamma function; and $s(V-v)=s(v)$ because the state is pure. It turns out that this curve is a mixture of perfect tensors.
+
+\begin{thm}\label{thm:gauss}
+\phantomsection\label{nt:wk}Mark $v$ of the $V$ modes, choose $2k$ modes uniformly at random, and let $M_k$ be the number of marked ones among them. Then for every $V$ and $0\le v\le V$
+\begin{equation}\label{eq:mixture}
+s(v)=\sum_{k=1}^{\lfloor V/2\rfloor}w_k\,\mathbb E\min(M_k,2k-M_k)\qquad\text{with all }w_k\ge0 .
+\end{equation}
+Consequently, for every division of the $V$ modes into any number of parties the average entropies are the minimal cuts of a graph, and satisfy every holographic entropy inequality (Figure~\ref{fig:gauss}).
+\end{thm}
+
+The consequence is immediate. Join $2k$ modes to a central vertex by unit edges, and let each party own the edges of its modes. The smallest cut which separates a set of parties holding $v$ modes has weight $\min(M,2k-M)$, where $M$ of the chosen modes are theirs. This star is a perfect tensor on $2k$ modes, and~\eqref{eq:mixture} says that $s$ is the average over such stars, the set of modes chosen at random and the size $2k$ with weight $w_k$.
+
+\begin{proof}
+\phantomsection\label{nt:xn}Write $(a)_n=a(a-1)\cdots(a-n+1)$, let $C_i$ be the Catalan numbers, and let $x_n(v)=(v)_n(V-v)_n/(V)_{2n}$, the probability that $n$ given modes are marked and $n$ other given modes are not.
+
+\emph{The stars in terms of $x_n$.} Put the $2k$ chosen modes on a circle in random order and read a marked one as an opening bracket and an unmarked one as a closing bracket. Matching brackets cyclically pairs exactly $\min(M_k,2k-M_k)$ of each. A pair consists of an opening bracket, a balanced word of length $2i$ with $i<k$, and a closing bracket. There are $2k$ places to start and $C_i$ words, and each of the resulting patterns occurs with probability $x_{i+1}(v)$. Hence
+\begin{equation}\label{eq:matching}
+\mathbb E\min(M_k,2k-M_k)=2k\sum_{i<k}C_i\,x_{i+1}(v).
+\end{equation}
+
+\emph{The curve in terms of $x_n$.} \phantomsection\label{nt:bn}For $v\le V/2$ write $s(v)=\sum_{n\ge1}b_n\,x_n(v)$; this determines the $b_n$ one after another, since $x_n(v)=0$ for $n>v$ and $x_v(v)\ne0$. By~\eqref{eq:matching}, equation~\eqref{eq:mixture} holds with $w_k=(c_k-c_{k+1})/2k$, where $c_n=b_n/C_{n-1}$ and $c_{\lfloor V/2\rfloor+1}=0$. So we must show that $c_n$ is positive and non-increasing.
+
+\emph{The coefficients.} Since $\Psi(x+1)=\Psi(x)+1/x$, the formula for $s$ gives $s(v+1)-s(v)=\Psi(2V-2v-1)-\Psi(V)$. \phantomsection\label{nt:Md}Put $M=V-1$ and $d=M-2v$, so that $d\ge1$ when $v+1\le\lfloor V/2\rfloor$, which is all that is used. Then
+\[
+s(v+1)-s(v)=\sum_{j=1}^{d}\frac1{M+j}=d\sum_{a\ge V}\frac1{a(a+d)} .
+\]
+\phantomsection\label{nt:xM}On the other side $x_n(v+1)-x_n(v)=n\,d\,x^{M}_{n-1}(v)/V(V-2n+1)$, where $x^M_m$ is $x_m$ for $M$ modes. Therefore
+\[
+\sum_{m\ge0}\frac{(m+1)\,b_{m+1}}{V(M-2m)}\,x_m^M(v)=\sum_{a\ge V}\frac{1}{a\,(a+d)} .
+\]
+\phantomsection\label{nt:di}Now $x^M_m(v)=\prod_{i<m}(d_i^2-d^2)/4^m(M)_{2m}$ with $d_i=M-2i$. So this is Newton's interpolation formula in the variable $z=d^2$ with the nodes $z_i=d_i^2$: the coefficient of $\prod_{i<m}(z_i-z)$ in the expansion of a function $F$ is $(-1)^mF[z_0,\dots,z_m]$. \phantomsection\label{nt:Fa}For $F_a(z)=1/(a+\sqrt z)$ we have
+\[
+\begin{gathered}
+F_a(z)=\frac2\pi\int_0^\infty\frac{t^2}{t^2+a^2}\,\frac{dt}{t^2+z},\\
+(-1)^mF_a[z_0,\dots,z_m]=\frac2\pi\int_0^\infty\frac{t^2}{t^2+a^2}\,\frac{dt}{\prod_{i\le m}(t^2+d_i^2)}=:G_m(a).
+\end{gathered}
+\]
+Comparing coefficients, $c_{m+1}=V\sum_{a\ge V}f_m(a)/a$ with $f_m(a)=(M-2m)\,4^m(M)_{2m}\,\frac{m!^2}{(2m)!}\,G_m(a)$. In particular $c_{m+1}>0$.
+
+\emph{The value $a=0$.} Here $F_0(d^2)=1/d$, and $f_m(0)=1$ for all $m$. Indeed, take $V$ even and $k=V/2$ in~\eqref{eq:matching}: then all modes are chosen, $M_k=v$, and $v=V\sum_{i<V/2}C_ix_{i+1}(v)$. Taking differences in $v$ gives
+\[
+\frac1{M-2v}=\sum_{m\le v}\binom{2m}{m}\frac{x^M_m(v)}{M-2m}
+\]
+for odd $M$, hence for all $M>2v$, both sides being rational in $M$. So $4^m(M)_{2m}G_m(0)=\binom{2m}{m}/(M-2m)$.
+
+\emph{Monotonicity.} \phantomsection\label{nt:mu}Let $\mu_a$ be the probability measure on $(0,\infty)$ proportional to $\frac{t^2}{t^2+a^2}\prod_{i\le m}(t^2+d_i^2)^{-1}dt$. Then $f_{m+1}(a)/f_m(a)$ is a constant, which does not depend on $a$, times $\int(t^2+d_{m+1}^2)^{-1}d\mu_a$. The density of $\mu_a$ with respect to $\mu_0$ increases with $t$ and the integrand decreases. By Chebyshev's correlation inequality the integral is at most its value for $\mu_0$, so $f_{m+1}(a)/f_m(a)\le f_{m+1}(0)/f_m(0)=1$. Hence $c_{m+2}\le c_{m+1}$.
+\end{proof}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/gauss.pdf}
+\caption{Random Gaussian states. Left: the exact average entropy per mode for $V=8$ and $40$, sampled states (circles), and the limit $g$. Right: the weights $w_k$ of the random perfect tensors in~\eqref{eq:mixture}; all are positive.}\label{fig:gauss}
+\end{figure}
+
+For an entropy depending only on the size of the region there is also an exact criterion, without a graph: by the conjecture of Czech and Shuai on averaged entropies~\cite{CS22,FHC22}, proved in~\cite{CSWZ24}, such a curve is holographic if and only if $s(1)\ge\frac12s(2)$ and $2s(v)/v\ge s(v-1)/(v-1)+s(v+1)/(v+1)$ for $2\le v\le\lfloor V/2\rfloor$, where $s(V-v)=s(v)$. So the second assertion of Theorem~\ref{thm:gauss} can also be checked as a concavity. The mixture~\eqref{eq:mixture} is a stronger property, since from $V=6$ on there are holographic curves which are not such mixtures, and it gives the graph.
+
+One state, not only the average, obeys the inequalities when the regions are extensive.
+
+\begin{thm}\label{thm:gaussone}
+Fix $N$ and fractions $f_i>0$ with $\sum f_i<\frac12$, and let $\abs{A_i}=\lfloor f_iV\rfloor$. With probability tending to one as $V\to\infty$, the entropies of a single random Gaussian state satisfy every holographic entropy inequality for these regions.
+\end{thm}
+
+\begin{proof}
+To leading order $s(v)=Vg(v/V)$ with $g(f)=(\ln2-1)f+(f-1)\ln(1-f)=f\ln2-\sum_{k\ge2}f^k/(k(k-1))$, and the variance of each entropy tends to a constant~\cite{BHK21}. Every mixed difference of $g$ of order at least two is negative, so the averages of $J_T/V$ and of the edge weights divided by $V$ have positive limits. By Chebyshev's inequality all $2^N$ entropies of one state are within $V^{1/2}$ of their averages with probability tending to one. Then $J_T$ and the edge weights stay positive, and the same union of stars with the new weights realises the entropies.
+\end{proof}
+
+For Gaussian states with fixed particle number $nV$ the leading term is $V(fh(n)-\sum_{k\ge2}f^k/(k(k-1)))$ for $f\le n\le\frac12$~\cite{BHKRV22}, with $h$ the binary entropy. The non-linear part is the same, so to leading order $J_T\ge0$ there too.
+
+\section{Where monogamy fails}\label{ntsec:6}
+\begin{thm}\label{thm:fail}
+\phantomsection\label{nt:K}Let $K$ be a subgroup of $G$ with $G/K\cong(\Z/2)^2$ and let $A,B,C$ be three of its four cosets, for instance three of the four sublattices $x\bmod 2$ of the square lattice of even side. Then for every size
+\[
+\frac{\av{-I_3(A:B:C)}}{\abs K}=\frac32\ln2-2h\big(\tfrac14\big)=-0.0849\dots
+\]
+and the same holds for almost every eigenstate as $\abs K\to\infty$.
+\end{thm}
+
+\begin{proof}
+All four cosets together are the whole system. \phantomsection\label{nt:chars}Fourier transform along $K$ splits $C_{A_X}$, for a union of cosets $A_X$, into $\abs K$ independent blocks, one for each character $\psi$ of $K$. Up to a diagonal unitary, each block is the correlation matrix of the set $X\subset G/K=(\Z/2)^2$ built from the occupations of the four momenta that restrict to $\psi$. So $\av{S_{A_X}}/\abs K$ is the average over the $16$ occupations of four modes of the entropy of $\abs X$ of the four sites. \phantomsection\label{nt:s1}For one site the correlation is $n/4$ with $n$ binomial $(4,\frac12)$, which gives the average $s_1=\frac12h(\frac14)+\frac38\ln2$. For two sites the block splits once more, along the subgroup generated by their difference, into two numbers of the form $m/2$ with $m$ binomial $(2,\frac12)$, and the average is $\ln2$. Three sites have the entropy of the fourth, because the states are pure. So $\av{-I_3}/\abs K=3\ln2-4s_1$. The blocks are independent, which gives the last statement (Figure~\ref{fig:sublattice}).
+\end{proof}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\linewidth]{fig/sublattice.pdf}
+\caption{Left: three sublattices of the square lattice. Right: $-I_3$ per unit cell over the eigenstates at several sizes.}\label{fig:sublattice}
+\end{figure}
+
+A computer search over regions that are unions of cosets finds violations for other quotients too, for example $-0.015$ per coset with three of the four residue classes mod $4$ on a chain, $-0.048$ for unions of classes mod $6$ and $-0.063$ mod $10$ (Figure~\ref{fig:cosets}). Each such value is exact and holds at every size. Figure~\ref{fig:filling} compares the three kinds of regions as the total filling grows. Figure~\ref{fig:threshold} shows how the sign changes as the cosets get smaller.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/threshold.pdf}
+\caption{$-I_3$ per coset for three residue classes mod $q$ on a chain, smallest and largest over the choice of classes. Some triples violate monogamy for $q=4$ and $q=6$, none for $q=5$ or $7\le q\le14$, and Theorem~\ref{thm:five} excludes violations for large $q$.}\label{fig:threshold}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/cosets.pdf}
+\caption{The smallest value of $-I_3$ found among unions of cosets, for each quotient group.}\label{fig:cosets}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/filling.pdf}
+\caption{$-I_3$ against the total filling for three kinds of regions. Small regions start positive; the interlaced ones turn negative. The residue classes are $0,1,2$ with $q=12,8,6,4$; other choices at $q=6$ give other signs.}\label{fig:filling}
+\end{figure}
+
+\section{Random regions}\label{ntsec:7}
+\phantomsection\label{nt:gf}Put every site, independently, into the region $i$ with probability $f_i$, or into the complement. For a random set of fraction $f\le\frac12$, the restriction of a random spectral projection is a product of asymptotically free projections~\cite{Far11,AF14}, and $\av{S_A}/V$ tends to
+\[
+g(f)=f\ln2-f-(1-f)\ln(1-f),\qquad g(1-f)=g(f).
+\]
+So the limit of the entropy vector is $X\mapsto g(f_X)$, $f_X=\sum_{i\in X}f_i$.
+
+\begin{thm}\label{thm:random}
+For all $f_1,\dots,f_N$ the vector $X\mapsto g(f_X)$ lies in the holographic entropy cone.
+\end{thm}
+
+This also follows from the cone of average entropies~\cite{CS22,CSWZ24}, since $g(f)/f$ is non-increasing and concave; we give the graphs (Figure~\ref{fig:random}).
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:rt}Let the parties be $i=1,\dots,N$ and the purifier, with $\sum f_i=1$. For $t\in[0,\frac12]$ and a party $j$ let $\Gamma_j(t)$ be the star with a leg of weight $f_i+(1-2t)\delta_{ij}$ to each party $i$. For $f=f_X\le\frac12$, $X$ not containing the purifier, its minimal cut is $\min(f+1-2t,1-f)$ if $j\in X$ and $f$ otherwise. Averaging over $j$ with probabilities $f_j$ gives $2r_t(f)$, where
+\[
+r_t(f)=f\,\big(1-\max(f,t)\big),
+\]
+and this holds for $f\ge\frac12$ with $f$ replaced by $1-f$. Now let $s(f)=g(f)/f=\ln2-\sum_{j\ge1}f^j/(j(j+1))$, and let $\mu=\frac12\delta_0-s''(t)\,dt$ on $[0,\frac12]$, a positive measure with $\mu([0,f))=-s'(f)$. For $f\le\frac12$ the derivative of
+\[
+\Phi(f)=\int r_t(f)\,d\mu(t)/f=(1-f)\,\mu([0,f))+\int_{[f,1/2]}(1-t)\,d\mu(t)
+\]
+is $-\mu([0,f))=s'(f)$, and $\Phi(\frac12)=\frac12\mu([0,\frac12))=-\frac12s'(\frac12)=s(\frac12)$ because $g'(\frac12)=0$. Hence $\Phi=s$, that is, $g=\int r_t\,d\mu(t)$. So $g(f_X)$ is the integral over $\mu$ of half the average over $j$ of the minimal cuts of $\Gamma_j(t)$. The cone is closed and convex.
+\end{proof}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/random.pdf}
+\caption{Left: the curve $g$ and some of the functions $r_t/2$ that the proof averages. Right: $-I_3$ for random regions over all sizes $a=b$, $c$: it is never negative.}\label{fig:random}
+\end{figure}
+
+\section{Experiments}\label{ntsec:8}
+The eigenstates are Slater determinants, prepared on quantum processors by circuits of two-qubit rotations~\cite{JSKSB18,Goo20}, and all entropies follow from the measured correlations $\av{c_x^\dagger c_y}$. The entropies here are those of the fermionic reduced states. Under a Jordan--Wigner encoding these agree with the entropies of the corresponding qubits only for sets that are contiguous in the encoding order, and the difference can change the sign of $I_3$~\cite{Sok26}; so for the other regions use the correlations, not qubit tomography. Three tests need only a few dozen qubits or atoms. The easiest is the violation on interlaced sublattices, which does not shrink with the size: about $-0.085$ per unit cell (Figure~\ref{fig:shots}). The other two need an average over many eigenstates. One is the dependence of the entropy on the additive energy at fixed size, which at $V=16$ amounts to $0.05$ between a Sidon set and a subgroup of four sites (Figure~\ref{fig:scatter}). The other is the growth of $-I_3$ with the number of additive quadruples across three regions, a signal below $10^{-2}$.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/shots.pdf}
+\caption{Simulated measurement: $-I_3$ per unit cell for one eigenstate on $96$ sites, with Gaussian noise of the size of the sampling error of the given number of runs added to every correlation.}\label{fig:shots}
+\end{figure}
+
+A warning for experiments: the R\'enyi entropy of order two, which randomised measurements give without any assumption~\cite{Bry19}, must not be used for this test. There $-\ln(c^2+(1-c)^2)=\ln2-u+u^2/2-\cdots$, so the third-order term changes sign: for small regions~\eqref{eq:I3} becomes $-(12abc+q_{ABC})/2V^2<0$, and monogamy is violated although the von Neumann entropies satisfy it (Figure~\ref{fig:renyi}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/renyi.pdf}
+\caption{$V^2(-I_3)$ for the sites $0,1,3$ of a ring of $V$ sites, exact up to $V=18$ and sampled above. The von Neumann values tend to $1$ and the R\'enyi values to $-6$, the two third-order predictions (dashed).}\label{fig:renyi}
+\end{figure}
+
+\section{Open problems}\label{ntsec:9}
+\begin{enumerate}
+\item Do three contiguous intervals of a chain satisfy monogamy at every filling? Theorems~\ref{thm:five} and~\ref{thm:anysize} compare the average with its third-order part, and the bound on the remainder exceeds that part once the filling is of order one. Sampling gives positive values where we looked (Figure~\ref{fig:intervals}).
+\item Does a single random Gaussian state obey all inequalities with high probability for every division into parties of fixed fractions, also when no party holds half of the modes?
+\item Is there one bound on the filling which serves every number of regions? In Theorem~\ref{thm:cone} the number $N$ enters only through the tail of the expansion, which we bound set by set.
+\item Can the logarithm $\ln(V^3/p)$ in Theorems~\ref{thm:anysize} and~\ref{thm:cone} be removed, so that the bound on the filling does not depend on the sizes? The cumulant expansion diverges factorially, and for regions such as large subgroups it is not a rare event that $C_U$ has an eigenvalue far from $1/2$, so a proof has to use the cancellations in $-I_3$ to all orders.
+\item What happens for interacting chaotic Hamiltonians? There the entropy of a small region is maximal to leading order and the first correction comes from energy fluctuations. The present proof starts from independent occupation numbers, so that~\eqref{eq:cumulant} factorises over blocks, and interacting eigenstates have no such variables.
+\end{enumerate}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/intervals.pdf}
+\caption{$-I_3$ of three adjacent intervals of equal length on rings of $128$ and $384$ sites, sampled. Every point is positive.}\label{fig:intervals}
+\end{figure}
+
+\section*{Code and data availability}
+\begingroup\raggedright
+The programs that check the formulas and draw the figures are at \url{https://github.com/yspennstate/average-entanglement-free-fermions-holography}. The Math Brain research atlas at \url{https://yspennstate.github.io/math-brain/} is a separate, public page of the research
+program, and the repository at \url{https://github.com/yspennstate/math-brain-public} describes its method.\par\endgroup
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. The question of whether typical states obey the holographic inequalities is that of~\cite{GH26}; the star graphs are those of~\cite{BNOSSW15,HHJ24}. A second agent of the same kind produced Proposition~\ref{prop:single} and its proof. Another agent running Claude Sonnet 5.6, in a reviewer's role, checked parts of the paper. The work has not had independent peer review. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{AF14} G.~W. Anderson and B.~Farrell, Asymptotically liberating sequences of random unitary matrices, \emph{Adv. Math.} \textbf{255} (2014), 381--413.
+\bibitem{BNOSSW15} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully and M.~Walter, The holographic entropy cone, \emph{JHEP} \textbf{2015}, no.~9, 130.
+\bibitem{BHK21} E.~Bianchi, L.~Hackl and M.~Kieburg, Page curve for fermionic Gaussian states, \emph{Phys. Rev. B} \textbf{103} (2021), L241118.
+\bibitem{BHKRV22} E.~Bianchi, L.~Hackl, M.~Kieburg, M.~Rigol and L.~Vidmar, Volume-law entanglement entropy of typical pure quantum states, \emph{PRX Quantum} \textbf{3} (2022), 030201.
+\bibitem{Bry19} T.~Brydges, A.~Elben, P.~Jurcevic, B.~Vermersch, C.~Maier, B.~P. Lanyon, P.~Zoller, R.~Blatt and C.~F. Roos, Probing R\'enyi entanglement entropy via randomized measurements, \emph{Science} \textbf{364} (2019), 260--263.
+\bibitem{CLY24} B.~Czech, Y.~Liu and B.~Yu, Two infinite families of facets of the holographic entropy cone, \emph{SciPost Phys.} \textbf{17} (2024), 084.
+\bibitem{CS22} B.~Czech and S.~Shuai, Holographic cone of average entropies, \emph{Commun. Phys.} \textbf{5} (2022), 244.
+\bibitem{CSWZ24} B.~Czech, S.~Shuai, Y.~Wang and D.~Zhang, Holographic entropy inequalities and the topology of entanglement wedge nesting, \emph{Phys. Rev. D} \textbf{109} (2024), L101903.
+\bibitem{FHC22} M.~Fadel and S.~Hern\'andez-Cuenca, Symmetrized holographic entropy cone, \emph{Phys. Rev. D} \textbf{105} (2022), 086008.
+\bibitem{Far11} B.~Farrell, Limiting empirical singular value distribution of restrictions of discrete Fourier transform matrices, \emph{J. Fourier Anal. Appl.} \textbf{17} (2011), 733--753.
+\bibitem{Goo20} Google AI Quantum and collaborators, Hartree--Fock on a superconducting qubit quantum computer, \emph{Science} \textbf{369} (2020), 1084--1089.
+\bibitem{GH26} G.~Grimaldi and M.~Headrick, Holographic entropy inequalities and typical states, 2026, \href{https://arxiv.org/abs/2610.33905}{arXiv:2610.33905}.
+\bibitem{HVRB19} L.~Hackl, L.~Vidmar, M.~Rigol and E.~Bianchi, Average eigenstate entanglement entropy of the XY chain in a transverse field and its universality for translationally invariant quadratic fermionic models, \emph{Phys. Rev. B} \textbf{99} (2019), 075123.
+\bibitem{HHM13} P.~Hayden, M.~Headrick and A.~Maloney, Holographic mutual information is monogamous, \emph{Phys. Rev. D} \textbf{87} (2013), 046003.
+\bibitem{HC19} S.~Hern\'andez-Cuenca, Holographic entropy cone for five regions, \emph{Phys. Rev. D} \textbf{100} (2019), 026004.
+\bibitem{HECdata} S.~Hern\'andez-Cuenca, \emph{Holographic entropy cone}, public repository of facets and rays, \url{https://github.com/SergioHC95/Holographic-Entropy-Cone}, commit \texttt{695490ac77}.
+\bibitem{HHR20} T.~He, V.~E. Hubeny and M.~Rangamani, Superbalance of holographic entropy inequalities, \emph{JHEP} \textbf{2020}, no.~7, 245.
+\bibitem{HHJ24} S.~Hern\'andez-Cuenca, V.~E. Hubeny and H.~F. Jia, Holographic entropy inequalities and multipartite entanglement, \emph{JHEP} \textbf{2024}, no.~8, 238.
+\bibitem{JSKSB18} Z.~Jiang, K.~J. Sung, K.~Kechedzhi, V.~N. Smelyanskiy and S.~Boixo, Quantum algorithms to simulate many-body physics of correlated fermions, \emph{Phys. Rev. Applied} \textbf{9} (2018), 044036.
+\bibitem{McD89} C.~McDiarmid, On the method of bounded differences, in \emph{Surveys in Combinatorics, 1989}, Cambridge Univ. Press, 1989, 148--188.
+\bibitem{Pes03} I.~Peschel, Calculation of reduced density matrices from correlation functions, \emph{J. Phys. A} \textbf{36} (2003), L205--L208.
+\bibitem{RT06} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, \emph{Phys. Rev. Lett.} \textbf{96} (2006), 181602.
+\bibitem{Sok26} A.~Sokolovs, Parity superselection obstructs monogamy of mutual information in free fermions, 2026, \href{https://arxiv.org/abs/2603.14154}{arXiv:2603.14154}.
+\bibitem{TV06} T.~Tao and V.~Vu, \emph{Additive Combinatorics}, Cambridge Univ. Press, 2006.
+\bibitem{VHBR17} L.~Vidmar, L.~Hackl, E.~Bianchi and M.~Rigol, Entanglement entropy of eigenstates of quadratic fermionic Hamiltonians, \emph{Phys. Rev. Lett.} \textbf{119} (2017), 020601.
+\bibitem{VLRK03} G.~Vidal, J.~I. Latorre, E.~Rico and A.~Kitaev, Entanglement in quantum critical phenomena, \emph{Phys. Rev. Lett.} \textbf{90} (2003), 227902.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\linespread{1.25}\selectfont \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$G$, $V$, $c_x$ & finite abelian group of sites, its number of elements, fermion operators on the sites & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{ntsec:5} & \hyperref[nt:G]{p.~\pageref*{nt:G}}\\
+$\chi$, $\hat G$ & a character of the group and the character group & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{ntsec:5} & \hyperref[nt:n]{p.~\pageref*{nt:n}}\\
+$t(x-y)$, $H$ & hopping amplitudes, the translation-invariant Hamiltonian & \ref{ntsec:2} & \hyperref[nt:cx]{p.~\pageref*{nt:cx}}\\
+$\eta_\chi$, $n$, $\abs n$ & momentum modes, their occupations, the eigenstate with those occupations & \ref{ntsec:2}, \ref{ntsec:3} & \hyperref[nt:n]{p.~\pageref*{nt:n}}\\
+$C_A(x,y)$ & correlation matrix restricted to the set $A$ & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{ntsec:5} & \hyperref[nt:C]{p.~\pageref*{nt:C}}\\
+$S_A$, $h(c)$ & entanglement entropy of $A$; the binary entropy $-c\ln c-(1-c)\ln(1-c)$ & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{ntsec:5} & \hyperref[nt:S]{p.~\pageref*{nt:S}}\\
+$\tr$ & the trace of a matrix & \ref{ntsec:2} & \hyperref[nt:tr]{p.~\pageref*{nt:tr}}\\
+$\av{\cdot}$ & average over all $2^V$ eigenstates & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{ntsec:5} & \hyperref[nt:av]{p.~\pageref*{nt:av}}\\
+$E(A)$, $e(A)$ & additive energy of $A$ and the ratio $E(A)/\abs A^3$ & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{ntsec:4} & \hyperref[nt:E]{p.~\pageref*{nt:E}}\\
+$u_A$, $f$ & $(2C_A-1)^2$, and the filling $\abs A/V$ & \ref{ntsec:3}, \ref{ntsec:1}, \ref{ntsec:4} & \hyperref[nt:u]{p.~\pageref*{nt:u}}\\
+$U_A$, $\kappa$ & upper bound on the average entropy and the constant $\ln2-7/12$ of the lower bound & \ref{ntsec:3} & \hyperref[nt:UA]{p.~\pageref*{nt:UA}}\\
+$H(u)$ & binary entropy as a function of $u=(2c-1)^2$ & \ref{ntsec:3} & \hyperref[nt:Hu]{p.~\pageref*{nt:Hu}}\\
+$\varepsilon_\chi$ & the signs $2n_\chi-1$ & \ref{ntsec:3}, \ref{ntsec:4} & \hyperref[nt:cum]{p.~\pageref*{nt:cum}}\\
+$\pi$, $\kappa_{\abs B}$, $N_\pi(A)$ & a set partition, cumulants of a random sign, the number of solutions of the equations of $\pi$ & \ref{ntsec:3}, \ref{ntsec:4} & \hyperref[nt:pi]{p.~\pageref*{nt:pi}}\\
+$g_{xy}$, $d$, $Z$ & rescaled correlations, the rescaled diagonal entry, the limit variable of $V^2(-I_3)$ & \ref{ntsec:3} & \hyperref[nt:g01]{p.~\pageref*{nt:g01}}\\
+$M=2C-1$, $\sigma_\chi$ & the shifted correlation matrix and its random signs & \ref{ntsec:3} & \hyperref[nt:Mm]{p.~\pageref*{nt:Mm}}\\
+$A_i$, $a_i$, $A_X$, $N$, $F$ & disjoint regions, their sizes, the union over $i\in X$, their number, and the total filling & \ref{ntsec:4}, \ref{ntsec:5}, \ref{ntsec:6} & \hyperref[nt:A]{p.~\pageref*{nt:A}}\\
+$H_X$ & third-order entropy vector & \ref{ntsec:4}, \ref{ntsec:2} & \hyperref[nt:HX]{p.~\pageref*{nt:HX}}\\
+$t_T$, $q_T$ & numbers of triples and of additive quadruples meeting exactly the regions in $T$ & \ref{ntsec:4}, \ref{ntsec:8} & \hyperref[nt:tq]{p.~\pageref*{nt:tq}}\\
+$w_T$, $\lambda_i$ & weight of the star on $T$ and weight of the edge from region $i$ to the purifier & \ref{ntsec:4} & \hyperref[nt:w]{p.~\pageref*{nt:w}}\\
+$\beta$ & least fraction of the total filling held by one region & \ref{ntsec:4} & \hyperref[nt:beta]{p.~\pageref*{nt:beta}}\\
+$c_X$, $d_T$ & coefficients of an inequality and their sum $\sum_{X\supset T}c_X$ & \ref{ntsec:4} & \hyperref[nt:dT]{p.~\pageref*{nt:dT}}\\
+$U$ & union of the regions & \ref{ntsec:4} & \hyperref[nt:U]{p.~\pageref*{nt:U}}\\
+$\Gamma$, $r$ & the graph of a partition and its cycle number $m-\abs\pi+1$ & \ref{ntsec:4} & \hyperref[nt:Gamma]{p.~\pageref*{nt:Gamma}}\\
+$p$, $L$, $\psi_T$, $\rho_X$, $c$, $K$ & product of the three smallest sizes, accuracy parameter, the term of $T$, the remainder, absolute constants & \ref{ntsec:4} & \hyperref[nt:psi]{p.~\pageref*{nt:psi}}\\
+$\eta_T$ & the part of $\psi_T$ beyond $w_T$ & \ref{ntsec:4} & \hyperref[nt:eta]{p.~\pageref*{nt:eta}}\\
+$w(x)$, $\phi^{(m)}_T$, $\kappa_\pi$, $d$ & average of a closed walk, its sum over walks meeting exactly $T$, the product of cumulants, the order $2m-\abs\pi$ & \ref{ntsec:4} & \hyperref[nt:phi]{p.~\pageref*{nt:phi}}\\
+$M$, $R(y)$, $n$ & order at which the entropy series is cut, its remainder, and $n=M+1$ & \ref{ntsec:4} & \hyperref[nt:cut]{p.~\pageref*{nt:cut}}\\
+$S_i$, $I_T$, $J_T$ & entropy of $A_i$, multipartite information of the regions in $T$, and $(-1)^{\abs T}I_T$ & \ref{ntsec:4}, \ref{ntsec:5} & \hyperref[nt:J]{p.~\pageref*{nt:J}}\\
+$\Lambda(K,w)$ & star with unit edges to the regions of $K$ and an edge of weight $w$ to the purifier & \ref{ntsec:4} & \hyperref[nt:Lam]{p.~\pageref*{nt:Lam}}\\
+$J^-$ & negative part of $J$ & \ref{ntsec:4} & \hyperref[nt:Jm]{p.~\pageref*{nt:Jm}}\\
+$\beta_T$, $\alpha_T$, $e_i$ & weights of the two families of stars, and the edge from $A_i$ to the purifier & \ref{ntsec:4} & \hyperref[nt:ab]{p.~\pageref*{nt:ab}}\\
+$\tau_U$ & alternating sum of the remainders $\rho_X$ over $X\subset U$ & \ref{ntsec:4} & \hyperref[nt:tau]{p.~\pageref*{nt:tau}}\\
+$s(v)$, $\Psi$ & average entropy of $v$ modes in a random Gaussian state; the digamma function & \ref{ntsec:5} & \hyperref[nt:s]{p.~\pageref*{nt:s}}\\
+$w_k$, $M_k$ & weight of the stars with $2k$ legs, and the number of marked modes among $2k$ random ones & \ref{ntsec:5} & \hyperref[nt:wk]{p.~\pageref*{nt:wk}}\\
+$(a)_n$, $C_i$, $x_n(v)$ & falling factorial, Catalan numbers, the probability that $n$ given modes are marked and $n$ others are not & \ref{ntsec:5} & \hyperref[nt:xn]{p.~\pageref*{nt:xn}}\\
+$x^M_m$ & the same probability for $M$ modes & \ref{ntsec:5} & \hyperref[nt:xM]{p.~\pageref*{nt:xM}}\\
+$b_n$, $c_n$ & coefficients of $s$ in the basis $x_n$, and $b_n/C_{n-1}$ & \ref{ntsec:5} & \hyperref[nt:bn]{p.~\pageref*{nt:bn}}\\
+$M=V-1$, $d=M-2v$ & variables of the interpolation formula & \ref{ntsec:5} & \hyperref[nt:Md]{p.~\pageref*{nt:Md}}\\
+$d_i$ & the nodes $M-2i$ of the interpolation formula & \ref{ntsec:5} & \hyperref[nt:di]{p.~\pageref*{nt:di}}\\
+$F_a$, $G_m$, $f_m(a)$ & function interpolated, its divided difference, the summand of $c_{m+1}$ & \ref{ntsec:5} & \hyperref[nt:Fa]{p.~\pageref*{nt:Fa}}\\
+$\mu_a$ & the measure used for monotonicity & \ref{ntsec:5} & \hyperref[nt:mu]{p.~\pageref*{nt:mu}}\\
+$f_i$, $g(f)$ & fraction of the sites in region $i$, and the limit of the entropy per site of a random region & \ref{ntsec:7}, \ref{ntsec:5} & \hyperref[nt:gf]{p.~\pageref*{nt:gf}}\\
+$K$ & subgroup with $G/K\cong(\mathbb Z/2)^2$ & \ref{ntsec:6} & \hyperref[nt:K]{p.~\pageref*{nt:K}}\\
+$\psi$ & a character of the subgroup $K$ & \ref{ntsec:6} & \hyperref[nt:chars]{p.~\pageref*{nt:chars}}\\
+$s_1$ & average entropy of one coset & \ref{ntsec:6} & \hyperref[nt:s1]{p.~\pageref*{nt:s1}}\\
+$\Gamma_j(t)$, $r_t$, $s(f)$, $\mu$ & stars of the random-region proof, half their average cut, the ratio $g(f)/f$, the measure over $t$ & \ref{ntsec:7} & \hyperref[nt:rt]{p.~\pageref*{nt:rt}}\\
+\end{longtable}
+\endgroup
+\end{document}
